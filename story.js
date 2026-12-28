@@ -67,12 +67,12 @@ for (const c of CASES) { const s = STORY[c.id]; c.kind = s.kind; s.set(c); }
 
 /* ---------- what you can buy, and what it does to each kind of dead ---------- */
 const KIT = {
-  salt:   { t:'Coarse salt', m:'salt', n:2, cost:30, d:'Pour a ring and stand in it. Strong against the unnatural.' },
-  candle: { t:'Church candles', m:'candle', n:2, cost:35, d:'Steadies your nerve. The grieving stop and watch the light.' },
-  bell:   { t:'Hand bell', m:'handbell', n:3, cost:50, d:'Three good rings before it cracks. A murdered one comes back angry.' },
-  camera: { t:'Flash camera', m:'camera', n:2, cost:75, d:'Two flashes left. The murdered want to be seen.' },
+  salt:   { t:'Coarse salt', m:'salt', n:2, cost:30, d:'Enough for two circles, if you pour carefully.' },
+  candle: { t:'Church candles', m:'candle', n:2, cost:35, d:'Two of them, half burned. Somebody lit these for a person once.' },
+  bell:   { t:'Hand bell', m:'handbell', n:3, cost:50, d:'Three good rings before it cracks. Not everybody likes to be called.' },
+  camera: { t:'Flash camera', m:'camera', n:2, cost:75, d:'Two flashes left. Some people want to be seen, and some do not.' },
   radio:  { t:'Pocket radio', m:'radio', n:0, cost:20, d:'Hisses when something is close. Always on.' },
-  wedge:  { t:'Door wedge', m:'wedge', n:1, cost:25, d:'Holds one way in, once. Only the living bother with doors.' },
-  horn:   { t:'Boat horn', m:'horn', n:1, cost:40, d:'One blast wakes the whole street. Anybody alive will run. The dead do not mind it.' },
-  shoe:   { t:'Iron horseshoe', m:'shoe', n:0, cost:45, d:'Takes the first grab for you, every night.' }
+  wedge:  { t:'Door wedge', m:'wedge', n:1, cost:25, d:'Holds one way in, once.' },
+  horn:   { t:'Boat horn', m:'horn', n:1, cost:40, d:'One blast wakes the whole street.' },
+  shoe:   { t:'Iron horseshoe', m:'shoe', n:0, cost:45, d:'It makes a hand let go, once a night.' }
 };
