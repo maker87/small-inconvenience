@@ -649,7 +649,13 @@ function doubt(k = pick(['list', 'list', 'you', 'steps', 'name'])) {
   if (k === 'name') { Snd.whisper(); cap('Somebody says your name, the way your mother says it.', 6); }
 }
 function sleeper() { // somebody is already in your bed
-  const b = world.L.home.find(q => q[0] === 'bed'), a = world.ref.at.bed; if (!b || !a) return; const G = new THREE.Group(), p = World.person({ hair: '#2a2320', cut: 'short', top: '#59636b' }), c = new THREE.Mesh(new THREE.BoxGeometry(1.02, .36, 1.3), new THREE.MeshLambertMaterial({ color: '#6b1f1c' })); p.rotation.x = -Math.PI / 2; p.position.set(0, .3, 1.86); for (const e of p.userData.eyes) { e.ball.scale.y = .08; e.ir.visible = false; e.lid.scale.y = .06; } c.position.set(0, .3, 1.3); G.add(p, c); G.position.set(b[1], 0, b[2]); G.rotation.y = Math.atan2(a.x - b[1], a.z - b[2]); world.g.add(G); N.bed = { G, p, t: 0, saw: 0, x: a.x, z: a.z };
+const blanket = () => { // wool, checked, and lying over somebody
+  const g = new THREE.BoxGeometry(1.06, .36, 1.3, 30, 5, 34), v = g.attributes.position, k = document.createElement('canvas'); k.width = k.height = 256; const q = k.getContext('2d');
+  q.fillStyle = '#4b3430'; q.fillRect(0, 0, 256, 256); for (let i = 0; i < 256; i += 64) { q.fillStyle = 'rgba(18,14,16,.55)'; q.fillRect(i, 0, 26, 256); q.fillRect(0, i, 256, 26); q.fillStyle = 'rgba(150,132,104,.4)'; q.fillRect(i + 42, 0, 3, 256); q.fillRect(0, i + 42, 256, 3); }
+  for (let i = 0; i < 5000; i++) { q.fillStyle = i % 2 ? 'rgba(0,0,0,.16)' : 'rgba(255,240,220,.06)'; q.fillRect(Math.random() * 256, Math.random() * 256, 1, 3); }
+  for (let i = 0; i < v.count; i++) { const x = v.getX(i), z = v.getZ(i), h = .11 + .2 * Math.exp(-((x / .25) ** 2)) + .014 * Math.sin(x * 19 + z * 7) + .01 * Math.sin(z * 23 - x * 11); v.setY(i, -.18 + (v.getY(i) + .18) / .36 * h); }
+  g.computeVertexNormals(); return new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(k) })); };
+  const b = world.L.home.find(q => q[0] === 'bed'), a = world.ref.at.bed; if (!b || !a) return; const G = new THREE.Group(), p = World.person({ hair: '#2a2320', cut: 'short', top: '#59636b' }), c = blanket(); p.rotation.x = -Math.PI / 2; p.position.set(0, .3, 1.86); for (const e of p.userData.eyes) { e.ball.scale.y = .08; e.ir.visible = false; e.lid.scale.y = .06; } c.position.set(0, .3, 1.3); G.add(p, c); G.position.set(b[1], 0, b[2]); G.rotation.y = Math.atan2(a.x - b[1], a.z - b[2]); world.g.add(G); N.bed = { G, p, t: 0, saw: 0, x: a.x, z: a.z };
 }
 function sleeping(dt) {
   const b = N.bed, d = Math.hypot(b.x - pos.x, b.z - pos.z), off = Math.abs(((Math.atan2(-(b.x - pos.x), -(b.z - pos.z)) - yaw) % 6.2832 + 9.4248) % 6.2832 - Math.PI), seen = off < .6 && clear(pos.x, pos.z, b.x, b.z); b.t += dt; if (seen) b.saw += dt;
