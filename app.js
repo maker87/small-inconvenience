@@ -1,9 +1,9 @@
 // Everything that makes the website behave like an installed app. The game itself does not need this file.
 (() => {
-  const inApp = matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches || navigator.standalone === true, ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  const apk = /SmallInconvenienceApp/.test(navigator.userAgent), inApp = apk || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches || navigator.standalone === true, ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
   if (inApp) document.documentElement.classList.add('app');
   let reg = null; const sw = navigator.serviceWorker, keep = all => sw?.ready.then(r => r.active?.postMessage({ keep: all ? 'all' : document.documentElement.lang })).catch(() => { });
-  if (sw && isSecureContext) addEventListener('load', () => { sw.register('sw.js', { updateViaCache: 'none' }).then(r => { reg = r; r.update().catch(() => { }); setTimeout(() => keep(inApp), 2500); }).catch(() => { }); });
+  if (sw && isSecureContext && !apk) addEventListener('load', () => { sw.register('sw.js', { updateViaCache: 'none' }).then(r => { reg = r; r.update().catch(() => { }); setTimeout(() => keep(inApp), 2500); }).catch(() => { }); });
   for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setTimeout(keep, 1500, inApp));
   let offer = null; const btn = document.querySelector('#inst'), show = () => { btn.hidden = inApp || !(offer || ios); };
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); offer = e; show(); }); addEventListener('appinstalled', () => { offer = null; btn.hidden = true; keep(true); }); show();

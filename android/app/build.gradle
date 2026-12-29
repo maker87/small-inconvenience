@@ -1,0 +1,45 @@
+// Small inconvenience for Android: the whole game is packed inside the app, so it plays with no internet.
+plugins {
+    id 'com.android.application'
+}
+
+def web = layout.buildDirectory.dir('web')
+def packGame = tasks.register('packGame', Sync) {
+    from(rootProject.projectDir.parentFile) {
+        include '*.js', 'index.html', 'icon.svg', 'manifest.webmanifest', 'fonts/**', 'app/icon-*.png'
+        exclude 'sw.js', 'make-sw.js'
+    }
+    into web.map { it.dir('game') }
+}
+
+android {
+    namespace 'com.smallinconvenience.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.smallinconvenience.app'
+        minSdk 24 // Android 7.0+; the release signature uses APK Signature Scheme v2
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+    }
+
+    sourceSets.main.assets.srcDirs = [web]
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Signed outside the build with the app's release key (kept off GitHub).
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { checkReleaseBuilds false }
+}
+tasks.named('preBuild') { dependsOn packGame }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.12.1'
+}
