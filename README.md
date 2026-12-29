@@ -8,6 +8,8 @@ Playable in English and Japanese (日本語): choose the language on the title s
 
 It is a static site with no build step: serve this folder and open `index.html`.
 
+It installs as an app on phones and computers (needs https) and then plays offline. After changing any file, run `node make-sw.js` so installed copies update.
+
 ## Credits
 
 - Voices made with Kyutai Pocket TTS from LibriSpeech readers (CC BY 4.0).
