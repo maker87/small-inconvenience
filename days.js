@@ -121,7 +121,7 @@ const TALK = {
 /* ---------- the job ---------- */
 const PAY = { j: 60, c: 45, rent: 70, up: 30, bribe: 60, fine: 50 };
 const BOSS = { hair: '#8b8880', cut: 'bun', top: '#3a4a5c', old: 1 };
-const BOSSL = { offer: ['You\'ve lived in two of his homes, and you\'re still walking around. The city could use you.', 'Find out what happened, and write it down. We pay on Fridays. The landlords won\'t like you.'],
+const BOSSL = { offer: ['You\'ve lived in three of his homes, and you\'re still walking around. The city could use you.', 'Find out what happened, and write it down. We pay on Fridays. The landlords won\'t like you.'],
   good: 'That one was right.', kind: 'Somebody died there, but not like that. I can\'t pay for that.', none: 'You are probably right, but this is not enough proof.', missed: 'You wrote that nobody died. A family moved in on Wednesday.', false: 'Nobody died there. The owner has a lawyer.', evict: 'I\'m sorry. Your landlord is on that list too.', fired: 'That\'s three. I need the badge back.', done: 'That\'s all of them. He\'s taken his sign down.' };
 // what each person nearby seems to care about, once you have met them. It must fit the clue in LEADS.back, and never say who is right.
 const ASK = {
