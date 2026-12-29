@@ -2,6 +2,8 @@
 
 A first-person horror mystery for the browser. Thirteen homes in Marrow Bay, Ontario are far too cheap. Find out who died there, survive the nights, then work as the inspector who reports them.
 
+Playable in English and Japanese (日本語): choose the language on the title screen.
+
 **Sudden loud scares.** The title screen has a "Softer scares" option.
 
 It is a static site with no build step: serve this folder and open `index.html`.
@@ -9,5 +11,6 @@ It is a static site with no build step: serve this folder and open `index.html`.
 ## Credits
 
 - Voices made with Kyutai Pocket TTS from LibriSpeech readers (CC BY 4.0).
+- Japanese voices synthesized with [Supertonic 3](https://github.com/supertone-inc/supertonic).
 - 3D by [three.js](https://threejs.org) (MIT).
-- Fonts: Nosifer, Overpass, Shippori Mincho B1 and VT323 (SIL Open Font License).
+- Fonts: Nosifer, Overpass, Shippori Mincho B1, VT323 and the Japanese subsets in `ja-fonts.js` (SIL Open Font License).

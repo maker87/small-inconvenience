@@ -5,7 +5,12 @@
 <meta property="og:type" content="website"><meta property="og:title" content="Small inconvenience"><meta property="og:description" content="Thirteen homes that are far too cheap. Find out who died there, then survive the nights. A free first-person horror mystery in your browser. Sudden loud scares."><meta property="og:image" content="/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<style>@font-face{font-family:"Shippori Mincho B1";font-weight:800;font-display:swap;src:url(fonts/shippori.woff2) format("woff2")}@font-face{font-family:"Nosifer";font-weight:400;font-display:swap;src:url(fonts/nosifer.woff2) format("woff2")}@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323.woff2) format("woff2")}@font-face{font-family:"Overpass";font-weight:500;font-display:swap;src:url(fonts/overpass500.woff2) format("woff2")}@font-face{font-family:"Overpass";font-weight:700;font-display:swap;src:url(fonts/overpass700.woff2) format("woff2")}</style>
+<style>@font-face{font-family:"Shippori Mincho B1";font-weight:800;font-display:swap;src:url(fonts/shippori.woff2) format("woff2")}@font-face{font-family:"Nosifer";font-weight:400;font-display:swap;src:url(fonts/nosifer.woff2) format("woff2")}@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323.woff2) format("woff2")}@font-face{font-family:"Overpass";font-weight:500;font-display:swap;src:url(fonts/overpass500.woff2) format("woff2")}@font-face{font-family:"Overpass";font-weight:700;font-display:swap;src:url(fonts/overpass700.woff2) format("woff2")}/* Japanese */
+.lang{display:flex;gap:6px;margin:0 0 14px}.lang button{background:none;border:1px solid #6d726a;color:#d5d8cc;min-height:44px;min-width:92px;padding:4px 14px;font-size:16px;font-weight:700}.lang button[aria-pressed=true]{background:#d5d8cc;color:#111}
+html[lang=ja]{--mincho:"Mincho JP","Hiragino Mincho ProN","Yu Mincho",serif;--osd:"Dot JP",VT323,"Osaka-Mono",monospace}html[lang=ja] body,html[lang=ja] button,html[lang=ja] input{font-family:Overpass,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI",Meiryo,"Noto Sans CJK JP",sans-serif}
+html[lang=ja] body{line-break:strict}html[lang=ja] :is(h1,h2,h3,.btn,.op,.act,#where,.lang,.f .rent,.stamp){word-break:auto-phrase}html[lang=ja] #title h1{font-family:"Brush JP","Mincho JP","Yu Mincho",serif;font-size:clamp(46px,min(11vw,19vh),132px);line-height:1.12}
+html[lang=ja] :is(.bar,.tb,.hw>span,#where,.it em,.tr em,#nerve){font-size:17px;line-height:1.35}html[lang=ja] #where .big{font-size:22px;line-height:1.25}html[lang=ja] .bar .big{font-size:18px}
+</style>
 <style>
 :root{color-scheme:dark;--bg:#0b0e0d;--paper:#c9c4ae;--ink:#17181a;--red:#8e1f1a;--pale:#d5d8cc;--osd:"VT323",Consolas,monospace;--mincho:"Shippori Mincho B1",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -104,6 +109,7 @@ body:not([data-on=hud]) #osd{display:none}#crt{opacity:.55}body[data-on=hud] #cr
 <section id="title"><h1>Small inconvenience</h1>
 <p>A first-person horror mystery about renting a home where somebody may have died.</p>
 
+<div class="lang" data-raw role="group" aria-label="Language / 言語"><button data-l="en" lang="en" aria-pressed="true">English</button><button data-l="ja" lang="ja" aria-pressed="false">日本語</button></div>
 <div class="row"><button class="btn" id="go">Find a home</button><button class="btn line" id="cont" hidden>Continue</button><label class="tog"><input type="checkbox" id="soft"> Softer scares</label><label class="tog"><input type="checkbox" id="skip"> Skip the walks</label></div>
 <p style="font-size:14px;margin:12px 0 0">Fiction. Deals with murder, suicide (never shown) and the death of a child. Sudden loud scares. Voices made with Kyutai Pocket TTS from LibriSpeech readers (CC BY 4.0).</p></section>
 <main id="page" class="page" hidden></main>
@@ -113,5 +119,5 @@ body:not([data-on=hud]) #osd{display:none}#crt{opacity:.55}body[data-on=hud] #cr
 <section id="end" class="page" hidden></section>
 <div id="peep"></div><div id="flash"></div><div id="black"><div></div></div><div id="hand" hidden></div><div id="crt"></div><div id="osd"></div><div id="dlg" hidden role="dialog" aria-modal="true"></div>
 <script src="three.min.js"></script>
-<script src="cases.js"></script><script src="homes.js"></script><script src="leads.js"></script><script src="story.js"></script><script src="nights.js"></script><script src="more.js"></script><script src="days.js"></script><script src="world.js"></script><script src="look.js"></script><script src="tape.js"></script><script src="voices.js"></script><script src="game.js"></script>
+<script src="cases.js"></script><script src="homes.js"></script><script src="leads.js"></script><script src="story.js"></script><script src="nights.js"></script><script src="more.js"></script><script src="days.js"></script><script src="world.js"></script><script src="look.js"></script><script src="tape.js"></script><script src="ja.js"></script><script src="game.js"></script>
 </body></html>

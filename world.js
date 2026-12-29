@@ -3,7 +3,7 @@ const World = (() => {
 const T = THREE;
 const cache = {};
 function tex(key, w, h, draw, rx = 1, ry = 1) {
-  const k = key + rx + '_' + ry;
+  const k = key + rx + '_' + ry + (self.JA?.on ? 'ja' : '');
   if (cache[k]) return cache[k];
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
