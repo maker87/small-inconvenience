@@ -123,3 +123,18 @@ const PAY = { j: 60, c: 45, rent: 70, up: 30, bribe: 60, fine: 50 };
 const BOSS = { hair: '#8b8880', cut: 'bun', top: '#3a4a5c', old: 1 };
 const BOSSL = { offer: ['You\'ve lived in two of his homes, and you\'re still walking around. The city could use you.', 'Find out what happened, and write it down. We pay on Fridays. The landlords won\'t like you.'],
   good: 'That one was right.', kind: 'Somebody died there, but not like that. I can\'t pay for that.', none: 'You are probably right, but this is not enough proof.', missed: 'You wrote that nobody died. A family moved in on Wednesday.', false: 'Nobody died there. The owner has a lawyer.', evict: 'I\'m sorry. Your landlord is on that list too.', fired: 'That\'s three. I need the badge back.', done: 'That\'s all of them. He\'s taken his sign down.' };
+// what each person nearby seems to care about, once you have met them. It must fit the clue in LEADS.back, and never say who is right.
+const ASK = {
+maple:["She counts everything in days and weeks. She would know a date.", "He keeps sniffing the air. Smells and cleaners bother him.", "The kid keeps looking up at your windows, and it is not dark yet."],
+quarry:["He watches the chimney while you talk.", "Something he made by hand is in that house. He asks if it is still up.", "They look at your boots, and at where you have been standing."],
+lakeshore:["She keeps turning her own key while she talks.", "He looks after the power, and what stays on after dark.", "The tenant used to tell this clerk things, and write things down."],
+bakery:["They knew the family's little boy, and what he liked to do.", "She is wiping the counter. She says some marks never come off.", "She waits for the bus early, before it is light, and looks up."],
+birch:["He shares a wall with that apartment.", "He says he once fixed something on every door in the building.", "She asks if anything was left behind, somewhere soft."],
+aurora:["They are awake late, and the units share one long front.", "He knocks on things to hear if they are solid.", "She asks if any of the workers left clothes."],
+cedar:["They keep touching the edge of their own door.", "He remembers people by how they walk.", "He knows what people hide in the warm part of a basement."],
+ferry:["The night clerk hears every television in the building.", "He is eating something cold out of a paper bag.", "She is only one wall away from you. Not quite a wall."],
+chapel:["The farmer looks at your feet, not your face.", "The driver asks if the teacher was any good at faces.", "The officer wants to know if anything is still written in there."],
+beacon:["They hold one hand out flat, to show you how deep.", "They ask if you have looked at the pipes.", "The guide asks if his things are still by the door."],
+orchard:["She says he wrote down everything he planted.", "The driver knows who came to visit, and on which day.", "The minister asks if anybody is picking up his letters."],
+cannery:["They look at your hand while you sign for the coffee.", "The harbour master checks what people wear on their feet.", "The cook asks how the carpentry is holding up."],
+rink:["She looks for tracks every morning, before anybody skates.", "The goalie has a little brother who is always colouring.", "The paramedic keeps rubbing their hands, as if near a fire."] };
