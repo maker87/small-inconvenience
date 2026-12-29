@@ -511,23 +511,24 @@ function walk(dt) {
   }
   cam.position.set(pos.x, pos.y + (calm ? 0 : Math.sin(bob * 2) * .014), pos.z); cam.rotation.set(pitch, yaw, 0); cam.updateMatrixWorld();
   let best = null, bd = .3; const q = new V3();
-  for (const s of spots) { const d = Math.hypot(s.p.x - pos.x, s.p.z - pos.z); q.copy(s.p).project(cam); const on = !stop && (!s.when || s.when()) && d < s.r && q.z < 1 && Math.abs(q.x) < .96 && Math.abs(q.y) < .9 && clear(pos.x, pos.z, s.p.x, s.p.z);
-    s.b.hidden = !on; s.b.classList.remove('n'); if (on) { const hw = Math.min(110, s.b.offsetWidth / 2 + 8); s.b.style.left = Math.max(hw, Math.min(innerWidth - hw, (q.x + 1) / 2 * innerWidth)) + 'px'; s.b.style.top = Math.max(130, (1 - q.y) / 2 * innerHeight) + 'px'; const e = Math.hypot(q.x, q.y); if (e < bd) { bd = e; best = s; } } }
+  for (const s of spots) { const d = Math.hypot(s.p.x - pos.x, s.p.z - pos.z); q.copy(s.p).project(cam); const on = !stop && (!s.when || s.when()) && d < (s.far?.() ? 5 : s.r) && q.z < 1 && Math.abs(q.x) < .96 && Math.abs(q.y) < .9 && clear(pos.x, pos.z, s.p.x, s.p.z);
+    s.b.hidden = !on; s.b.classList.remove('n'); s.b.classList.toggle('far', on && d >= s.r); if (on) { const hw = Math.min(110, s.b.offsetWidth / 2 + 8); s.b.style.left = Math.max(hw, Math.min(innerWidth - hw, (q.x + 1) / 2 * innerWidth)) + 'px'; s.b.style.top = Math.max(130, (1 - q.y) / 2 * innerHeight) + 'px'; const e = Math.hypot(q.x, q.y); if (e < bd && d < s.r) { bd = e; best = s; } } }
   best?.b.classList.add('n');
   if (capT > 0 && (capT -= dt) <= 0) $('#cap').style.opacity = 0;
 }
 const HELP = matchMedia('(hover:hover) and (pointer:fine)').matches && !/SmallInconvenienceApp/.test(navigator.userAgent) ? 'Drag to look. W A S D to walk. E to use.' : 'Drag to look.';
 let uv = false;
 function setUV(on) { uv = on; World.light(world, on ? 'uv' : 'day'); torch.color.set(on ? '#7b52ff' : '#fff1d8'); torch.intensity = on ? 15 : 0; $('#fear').style.opacity = on ? .7 : .3; $('#uv').textContent = on ? 'Blinds up' : 'Blacklight'; $('#uv').setAttribute('aria-pressed', on); }
+function roomOf(c, p) { let b = null, m = 9; for (const [n, x0, z0, x1, z1] of HOMES[c.id].rooms) { const d = Math.hypot(Math.max(x0 - p.x, 0, p.x - x1), Math.max(z0 - p.z, 0, p.z - z1)); if (d < m - .01) { m = d; b = n; } } return b || 'Closet'; }
 function visit(c) {
   Snd.init(); enter(c, {}); World.light(world, 'day'); R.toneMappingExposure = .56; setUV(false); $('#uv').hidden = false; $('#uv').onclick = () => { setUV(!uv); Snd.slide(); cap(uv ? 'You pull the blinds and switch on the blacklight.' : 'You let the daylight back in.'); }; $('#nerve').hidden = true; Snd.hum?.set(.25); Snd.wind?.set(.07);
   $('#w1').textContent = c.name; $('#w2').textContent = S.job ? 'City inspection' : 'He waits in the car'; $('#leave').textContent = 'Leave'; cap(HELP, 8);
   const d = S.done[c.id], t = side(c), seen = d.seen ||= {}, H = STORY[c.id].hand, L = LEADS[c.id]; let n0 = 0;
-  const aim2 = () => { const all = world.spots.length + L.hide.length, n = Object.keys(seen).filter(k => k !== 'u').length; goal(n < all ? GOAL.inside : seen.u ? GOAL.enough : GOAL.uv, n < all ? `${n}/${all}` : ''); }; aim2();
-  const thing = (p, label, k, first, rest, act, o) => { const x = spot(p, label, async () => { foc = p; const done = await hands({ type: act[0], verb: act[1], prop: k === 'u' ? 'torch' : k[0] === 'h' ? VIS[c.id].h[k[1]] : VIS[c.id].s[k], }); if (!done) { foc = null; return; } seen[k] = 1; x.b.classList.add('done'); x.b.textContent = label; Snd.creak(); const back = closeUp(k === 'u' ? Look.uv(world.ref.uv.material.map, c.id) : Look.get(c.id, k, (/^\d/.test(k) ? sideOf(c, 's' + k) : t) === 'j'), k === 'u'); await judge(note(c, label, first + ' ' + rest, /^\d/.test(k) ? 's' + k : k), { who: label, lines: [first, rest] }); back(); foc = null; aim2(); stir(++n0, c); }, { vague: 'Look closer', r: 1.7, ...o }); if (seen[k]) { x.b.classList.add('done'); x.b.textContent = label; } };
+  const todo = [], aim2 = () => { const all = world.spots.length + L.hide.length + 1, n = Object.keys(seen).length, left = todo.filter(x => !seen[x.k]), last = left.find(x => x.k !== 'u'); goal(!left.length ? GOAL.enough : !last ? GOAL.uv : left.filter(x => x.k !== 'u').length < 3 ? `Not finished yet: ${roomOf(c, last.p)}` : GOAL.inside, `${n}/${all}`); };
+  const thing = (p, label, k, first, rest, act, o) => { const x = spot(p, label, async () => { foc = p; const done = await hands({ type: act[0], verb: act[1], prop: k === 'u' ? 'torch' : k[0] === 'h' ? VIS[c.id].h[k[1]] : VIS[c.id].s[k], }); if (!done) { foc = null; return; } seen[k] = 1; x.b.classList.add('done'); x.b.textContent = label; Snd.creak(); const back = closeUp(k === 'u' ? Look.uv(world.ref.uv.material.map, c.id) : Look.get(c.id, k, (/^\d/.test(k) ? sideOf(c, 's' + k) : t) === 'j'), k === 'u'); await judge(note(c, label, first + ' ' + rest, /^\d/.test(k) ? 's' + k : k), { who: label, lines: [first, rest] }); back(); foc = null; aim2(); stir(++n0, c); }, { vague: 'Look closer', r: 1.7, ...o }); x.k = k; x.far = () => !seen[k] && todo.filter(y => !seen[y.k] && y.k !== 'u').length < 3; todo.push(x); if (seen[k]) { x.b.classList.add('done'); x.b.textContent = label; } };
   world.spots.forEach(s => { const p = c.props[s.prop]; thing(s.pos, p.l, '' + s.prop, p.t, said(c, 's' + s.prop), H.s[s.prop]); });
   L.hide.forEach((h, i) => thing(world.ref.at[h[0]], h[1], 'h' + i, h[2], pickT(h, t), H.h[i]));
-  thing(world.ref.at.uv, L.uv.l, 'u', L.uv.t, L.uv[t], ['hold', 'Hold the light on it'], { when: () => uv, r: 2.2 });
+  thing(world.ref.at.uv, L.uv.l, 'u', L.uv.t, L.uv[t], ['hold', 'Hold the light on it'], { when: () => uv, r: 2.2 }); aim2();
   $('#leave').onclick = () => { hand?.cancel(); setUV(false); tick = null; Snd.hum?.set(0); Snd.wind?.set(0); house(c); };
 }
 // The home reacts while you are in it. The same things happen whether or not somebody died, so they prove nothing.
