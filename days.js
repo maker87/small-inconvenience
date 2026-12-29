@@ -12,7 +12,7 @@ Object.assign(HOMES, {
 });
 CASES.push(
 { id:'orchard', job:1, name:'Orchard Lane Bungalow', type:'house', wall:'#c2a878', trim:'#f0e8d4', doorc:'#8c5a2f', room:'#dccfa8', size:'2 rooms, 700 sq ft', built:1954, walk:'End of the lane', rent:690, avg:1850, blurb:'Mature garden. Quiet lane. Recently cleared.',
-  photo:'Every picture is indoors. The flyer talks about a garden and does not show it.',
+  photo:'The flyer promises a mature garden. In the picture there is one bare tree, and snow.',
   props:[
    {p:'calendar', l:'Wall calendar', t:'A calendar, with a small star on each Sunday.', j:'The stars are his daughter\'s visits. They stop in March, and he went on drawing empty circles.', c:'The last star says "Moving in with Beth. FINALLY."'},
    {p:'keyhook', l:'Key hooks', t:'Two key hooks, labelled in neat capitals.', j:'Every key has a fresh paper tag: who it is for, and what it opens. He did them all in one evening.', c:'A plastic fish, and a tag: "Shed. Mind the wasps."'},
@@ -44,7 +44,7 @@ CASES.push(
   agent:[{q:'What is the small inconvenience?',j:'"There was a family disagreement. It has been settled."',c:'"There\'s a sitting tenant. He\'s about this big."'}],
   truth:{j:'Neil Garrity, 41, was killed in the loft by his brother, who wanted to sell the boat. The brother has been charged.',c:'It is a raccoon. He knows how to open doors.'}, ghost:{offer:''}},
 { id:'rink', job:1, name:'Rink Road, Upper', type:'split', wall:'#5f7480', trim:'#dfe6e8', doorc:'#2f4a6a', room:'#c9d3d2', size:'Caretaker\'s suite, 760 sq ft', built:1967, walk:'Over the skating rink', rent:480, avg:1600, blurb:'Skating included. Cool in summer.',
-  photo:'There is frost on the inside of the lens. The flyer is dated July.',
+  photo:'There is frost on the inside of the lens. The picture is dated July.',
   props:[
    {p:'cold', l:'Cold patch on the wall', t:'One patch of the wall is cold.', j:'It is colder than the rink. Your breath freezes to it, and it has frozen other breath, lower down.', c:'An ice machine is on the other side. It says so on the pipe.'},
    {p:'crayon', l:'Child\'s drawing', t:'A drawing of people skating.', j:'There are eleven skaters on the ice, and one under it. He is waving.', c:'"Uncle Gus drives the ZAMBONI!!"'},

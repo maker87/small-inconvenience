@@ -45,7 +45,7 @@ CASES.push(
 
 { id:'chapel', name:'Chapel Road Schoolhouse', type:'school', wall:'#dcd8c8', trim:'#f1eee2', doorc:'#7c2a26', room:'#d8cda8', size:'Converted one-room school, 880 sq ft', built:1908, walk:'Nearest neighbour 6 min on foot',
   rent:870, avg:2300, blurb:'Heritage character. Very private. Bell included.',
-  photo:'It is a lovely picture of a quiet place. "Very private" means that nobody can see it from the road.',
+  photo:'It is a lovely picture of a quiet place. "Very private" means there is not one neighbour in it.',
   props:[
    {p:'board', l:'Blackboard', t:'The old blackboard is still on the wall. It has been wiped, but not well.', j:'Under the smears there are chalk marks in groups of five, night after night. Beside them: "always five".', c:'Under the smears it says: "Welcome to your new home. Mind the bell."'},
    {p:'bellrope', l:'Bell rope', t:'A rope comes down through the ceiling, from the school bell.', j:'It has been cut, as high up as a tall man can reach. Nobody could have rung for help.', c:'There is a brass plate beside it: "To be rung by the tenant at 6 a.m. daily".'},
@@ -100,10 +100,10 @@ ferry: { note:'One motel room, and a door to the next one', H:2.35, trim:'#6b4a3
   rooms:[['Room',0,0,4.8,4.6,'carpet'],['Kitchenette',0,-2.2,2.6,0,'lino'],['Bath',2.6,-2.2,4.8,0,'tile'],['',-.9,1.2,0,2.8,'carpet']],
   walls:[['x',4.6,0,4.8,[[.4,1.25,0,2],[2,4,.6,1.95,1]]],['z',0,-2.2,4.6,[[1.2,2.8,0,1.95]]],['z',4.8,-2.2,4.6],['x',0,0,4.8,[[.3,1.9,0,2.05],[3.2,4,0,1.95]]],['z',2.6,-2.2,0,[],'tile'],['x',-2.2,0,4.8],['z',-.9,1.2,2.8],['x',1.2,-.9,0],['x',2.8,-.9,0]],
   door:[.825,4.6,2], closet:[0,2,1,1.6],
-  items:[['counter',.95,-2.2,0,{l:1.7}],['fridge',2.24,-2.2,0],['tub',3.7,-2.2,0,{l:1.9}],['toilet',4.8,-.5,3],['basin',2.6,-.6,1],['tv',4.8,2.65,3],['dtable',3.5,3.75,0],['curtains',3,4.6,2,{w:1.9}],['mat',.82,4,0]],
+  items:[['counter',.95,-2.2,0,{l:1.7}],['fridge',2.24,-2.2,0],['tub',3.7,-2.2,0,{l:1.9}],['toilet',4.8,-.5,3],['basin',2.6,-.6,1],['tv',4.8,2.65,3],['dtable',3.5,3.75,0],['curtains',3,4.6,2,{w:1.9,in:.24}],['mat',.82,4,0]],
   home:[['bed',2.55,0,0],['table',1.5,1,0],['boxes',4.45,.3,0]], empty:[['box1',4.45,.3,0]],
   lamps:[[1.6,2.7],[3.8,1.7],[1.3,-1.1],[3.7,-1]], spawn:[.85,3.6,-.2], wake:[2.4,2.5,2.9], final:[1.5,2.6], sig:'tv',
-  props:{keyhook:[1.62,4.6,2],conndoor:[4.8,1.3,3],mirrormark:[2.6,-.6,1],newmat:[1.5,1.7,0]},
+  props:{keyhook:[1.61,4.6,2],conndoor:[4.8,1.3,3],mirrormark:[2.6,-.6,1],newmat:[1.5,1.7,0]},
   cams:[[[.5,1.55,4.2],[3.4,.8,.2],78],[[4.3,1.5,4.2],[.3,.8,.3],76]] },
 chapel: { note:'One schoolroom with tall windows, and small rooms added later', H:3.1, trim:'#5c4028', leaf:'#8f9a80', lamp:'#ffd592', sky:'#eef2ee', cab:'#6d7f78', curtain:'#5b6a58',
   rooms:[['Schoolroom',0,0,6.4,5.2,'dark'],['Cloakroom',0,5.2,2.6,7,'dark'],['Bath',2.6,5.2,4.8,7,'tile'],['Kitchen',6.4,2.6,8.6,5.2,'lino'],['',-.9,5.4,0,6.8,'dark']],
