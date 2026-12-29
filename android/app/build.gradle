@@ -20,7 +20,7 @@ android {
         applicationId 'com.smallinconvenience.app'
         minSdk 24 // Android 7.0+; the release signature uses APK Signature Scheme v2
         targetSdk 35
-        versionCode 1
+        versionCode((System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()) // goes up by itself, so updates install over older ones
         versionName '1.0'
     }
 

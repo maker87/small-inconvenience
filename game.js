@@ -516,7 +516,7 @@ function walk(dt) {
   best?.b.classList.add('n');
   if (capT > 0 && (capT -= dt) <= 0) $('#cap').style.opacity = 0;
 }
-const HELP = matchMedia('(pointer:coarse)').matches ? 'Drag to look.' : 'Drag to look. W A S D to walk. E to use.';
+const HELP = matchMedia('(hover:hover) and (pointer:fine)').matches && !/SmallInconvenienceApp/.test(navigator.userAgent) ? 'Drag to look. W A S D to walk. E to use.' : 'Drag to look.';
 let uv = false;
 function setUV(on) { uv = on; World.light(world, on ? 'uv' : 'day'); torch.color.set(on ? '#7b52ff' : '#fff1d8'); torch.intensity = on ? 15 : 0; $('#fear').style.opacity = on ? .7 : .3; $('#uv').textContent = on ? 'Blinds up' : 'Blacklight'; $('#uv').setAttribute('aria-pressed', on); }
 function visit(c) {

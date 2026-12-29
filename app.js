@@ -1,7 +1,7 @@
 // Everything that makes the website behave like an installed app. The game itself does not need this file.
 (() => {
   const apk = /SmallInconvenienceApp/.test(navigator.userAgent), inApp = apk || matchMedia('(display-mode: standalone),(display-mode: fullscreen)').matches || navigator.standalone === true, ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-  if (inApp) document.documentElement.classList.add('app');
+  if (apk) document.documentElement.classList.add('apk'); if (inApp) document.documentElement.classList.add('app');
   let reg = null; const sw = navigator.serviceWorker, keep = all => sw?.ready.then(r => r.active?.postMessage({ keep: all ? 'all' : document.documentElement.lang })).catch(() => { });
   if (sw && isSecureContext && !apk) addEventListener('load', () => { sw.register('sw.js', { updateViaCache: 'none' }).then(r => { reg = r; r.update().catch(() => { }); setTimeout(() => keep(inApp), 2500); }).catch(() => { }); });
   for (const b of document.querySelectorAll('.lang button')) b.addEventListener('click', () => setTimeout(keep, 1500, inApp));
