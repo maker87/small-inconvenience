@@ -1,6 +1,6 @@
 # Small inconvenience
 
-A first-person horror mystery for the browser. Ten homes in Marrow Bay, Ontario are far too cheap. Find out who died there, then survive the nights.
+A first-person horror mystery for the browser. Thirteen homes in Marrow Bay, Ontario are far too cheap. Find out who died there, survive the nights, then work as the inspector who reports them.
 
 **Sudden loud scares.** The title screen has a "Softer scares" option.
 

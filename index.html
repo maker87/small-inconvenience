@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Small inconvenience</title>
-<meta name="description" content="Ten homes that are far too cheap. Find out who died there, then survive the nights. A free first-person horror mystery in your browser. Sudden loud scares.">
-<meta property="og:type" content="website"><meta property="og:title" content="Small inconvenience"><meta property="og:description" content="Ten homes that are far too cheap. Find out who died there, then survive the nights. A free first-person horror mystery in your browser. Sudden loud scares."><meta property="og:image" content="/cover.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Thirteen homes that are far too cheap. Find out who died there, then survive the nights. A free first-person horror mystery in your browser. Sudden loud scares.">
+<meta property="og:type" content="website"><meta property="og:title" content="Small inconvenience"><meta property="og:description" content="Thirteen homes that are far too cheap. Find out who died there, then survive the nights. A free first-person horror mystery in your browser. Sudden loud scares."><meta property="og:image" content="/cover.jpg"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>@font-face{font-family:"Shippori Mincho B1";font-weight:800;font-display:swap;src:url(fonts/shippori.woff2) format("woff2")}@font-face{font-family:"Nosifer";font-weight:400;font-display:swap;src:url(fonts/nosifer.woff2) format("woff2")}@font-face{font-family:"VT323";font-weight:400;font-display:swap;src:url(fonts/vt323.woff2) format("woff2")}@font-face{font-family:"Overpass";font-weight:500;font-display:swap;src:url(fonts/overpass500.woff2) format("woff2")}@font-face{font-family:"Overpass";font-weight:700;font-display:swap;src:url(fonts/overpass700.woff2) format("woff2")}</style>
@@ -99,11 +99,11 @@ body:not([data-on=hud]) #osd{display:none}#crt{opacity:.55}body[data-on=hud] #cr
 @media(max-width:760px){#title p{max-width:none}.top,.two,.dec{grid-template-columns:minmax(0,1fr)}.bel{grid-template-columns:1fr 1fr}#where{max-width:40%;font-size:19px}#where .big{font-size:23px}#task{top:128px;max-width:46%}#hb{max-width:58%}#nerve{top:118px;width:120px}#kit{top:166px}.ring{width:104px;height:104px}.ring i{inset:28px}.ring.rub i{inset:38px 22px}#title p{font-size:16px}#title ul{font-size:14.5px}#dlg p{font-size:17px}}
 @media(max-width:420px){.mk{width:96px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-.tally{margin-bottom:24px}@media(max-width:480px){.mk{font-size:13px;padding-inline:6px}}</style></head><body>
+.tally{margin-bottom:24px}@media(max-width:480px){.mk{font-size:13px;padding-inline:6px}}.opts.tri{grid-template-columns:repeat(3,1fr)}.opts.tri .op{border-left:0;text-align:center;padding:8px 4px}.ring u{position:absolute;inset:14px;border:4px solid #e6e6da;border-radius:50%;text-decoration:none}.ring u.y{border-color:#ffd24a}#hand.miss .ring{animation:ms .2s}@keyframes ms{50%{transform:translateX(9px)}}.acts{grid-template-columns:repeat(3,minmax(0,1fr))}.act{flex-direction:column;justify-content:center;text-align:center;gap:5px;padding:10px 6px;font-size:14px;line-height:1.2;position:relative}.act span{flex:none}.act.did::after{content:"";position:absolute;right:8px;top:7px;width:7px;height:13px;border:solid currentColor;border-width:0 3px 3px 0;transform:rotate(40deg)}.ct{float:right}.ct b{display:inline-block;min-width:30px;text-align:center;color:#fff;background:#26403c;padding:2px 8px;font-size:16px}.ct .w{background:var(--red)}.bl{min-height:56px}.dec .btn{min-height:52px}.rl{grid-column:1/-1;margin:0}.notes b{font-size:13px;opacity:.75}.dials{display:flex;gap:10px;justify-content:center;margin:6px 0 14px}.dl{width:76px;height:92px;font:64px/1 var(--osd);background:#c9b27a;color:#17130c;border:4px solid #6a5a34}#end .row{flex-wrap:wrap}</style></head><body>
 <canvas id="gl" aria-label="3D view"></canvas>
 <section id="title"><h1>Small inconvenience</h1>
 <p>A first-person horror mystery about renting a home where somebody may have died.</p>
-<ul><li><b>Investigate</b> ten homes in Marrow Bay, Ontario, that are far too cheap.</li><li><b>Decide:</b> nothing, something unnatural, a suicide or a homicide.</li><li><b>Bargain</b> with the agent, or <b>report</b> him. Be wrong and you are homeless.</li><li><b>Move in.</b> You have eighty dollars and nowhere else to go. Be careful who you open the door to.</li></ul>
+
 <div class="row"><button class="btn" id="go">Find a home</button><button class="btn line" id="cont" hidden>Continue</button><label class="tog"><input type="checkbox" id="soft"> Softer scares</label><label class="tog"><input type="checkbox" id="skip"> Skip the walks</label></div>
 <p style="font-size:14px;margin:12px 0 0">Fiction. Deals with murder, suicide (never shown) and the death of a child. Sudden loud scares. Voices made with Kyutai Pocket TTS from LibriSpeech readers (CC BY 4.0).</p></section>
 <main id="page" class="page" hidden></main>
@@ -113,5 +113,5 @@ body:not([data-on=hud]) #osd{display:none}#crt{opacity:.55}body[data-on=hud] #cr
 <section id="end" class="page" hidden></section>
 <div id="peep"></div><div id="flash"></div><div id="black"><div></div></div><div id="hand" hidden></div><div id="crt"></div><div id="osd"></div><div id="dlg" hidden role="dialog" aria-modal="true"></div>
 <script src="three.min.js"></script>
-<script src="cases.js"></script><script src="homes.js"></script><script src="leads.js"></script><script src="story.js"></script><script src="nights.js"></script><script src="more.js"></script><script src="world.js"></script><script src="tape.js"></script><script src="voices.js"></script><script src="game.js"></script>
+<script src="cases.js"></script><script src="homes.js"></script><script src="leads.js"></script><script src="story.js"></script><script src="nights.js"></script><script src="more.js"></script><script src="days.js"></script><script src="world.js"></script><script src="tape.js"></script><script src="voices.js"></script><script src="game.js"></script>
 </body></html>
