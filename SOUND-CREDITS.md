@@ -11,13 +11,16 @@ The breathing, footsteps, doors, wind, clock and screams are made from these pub
 - Door Knock - with urgency.wav, by FreqMan: http://www.freesound.org/people/FreqMan/sounds/144510/
 - Frightened Breathing.aiff, by nickrave: http://www.freesound.org/people/nickrave/sounds/112557/
 - Large wood door Knocking, by aroth4: http://www.freesound.org/people/aroth4/sounds/133889/
+- Wet Footsteps in Small Shower Cabin.wav, by RutgerMuller: http://www.freesound.org/people/RutgerMuller/sounds/51147/
 - Young girl laughing uncontrollably.mp3, by caculo: http://www.freesound.org/people/caculo/sounds/164243/
 - babys crying.mp3, by winsx87: http://www.freesound.org/people/winsx87/sounds/152007/
+- breath.wav, by UncleSigmund: http://www.freesound.org/people/UncleSigmund/sounds/30709/
 - clock_tick_close.wav, by life_interconnected: http://www.freesound.org/people/life_interconnected/sounds/62849/
 - clock_tick_realistic.wav, by life_interconnected: http://www.freesound.org/people/life_interconnected/sounds/62850/
 - crying baby merged.wav, by bonehead: http://www.freesound.org/people/bonehead/sounds/66637/
 - door hinge squeak creak o,c.aiff, by kyles: http://www.freesound.org/people/kyles/sounds/51805/
 - door knock 2.wav, by ripper351: http://www.freesound.org/people/ripper351/sounds/151089/
+- evil-laugh.wav, by dlovere: http://www.freesound.org/people/dlovere/sounds/167571/
 - kast_extreem_kraken.mp3, by stijnjobse: http://www.freesound.org/people/stijnjobse/sounds/103401/
 - roaring wind.aiff, by klangfabrik: http://www.freesound.org/people/klangfabrik/sounds/117773/
 - winter wind 01a.aiff, by klangfabrik: http://www.freesound.org/people/klangfabrik/sounds/117504/
