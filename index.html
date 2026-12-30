@@ -156,6 +156,9 @@ body:has(.hw) #cap{visibility:hidden}.hw .lv,.hw .sg,.hw .dial,.hw .lr,.hw .sm{j
 @media(min-height:481px){#purse{padding:8px 16px}#purse b{font-size:28px}#purse div{font-size:18px}#purse q{display:none}#purse small{font-size:17px}}
 
 .nm{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:4px 14px 12px}.nm span{flex:1 0 100%;font-size:17px}.nm .wb{font-size:19px;min-height:48px;padding:8px 16px}
+.act.did::after{display:none}.dec [data-no]{opacity:.5}.rx{font-style:italic;color:#7a2a20}.opts.tri .him{grid-column:1/-1;background:#3a2f16;color:#ffd24a}#send{background:#4a3a14!important}.up #send{visibility:hidden}.lock b{color:#fff}
+#dlg.sub.night{background:#050605e8}
+@media(max-width:760px){body:has(#send:not([hidden])) #task{max-width:44%}}
 </style></head><body>
 <canvas id="gl" aria-label="3D view"></canvas>
 <section id="title"><h1>Small inconvenience</h1>
@@ -166,7 +169,7 @@ body:has(.hw) #cap{visibility:hidden}.hw .lv,.hw .sg,.hw .dial,.hw .lr,.hw .sm{j
 <p class="warn">Fiction. Murder, suicide (never shown), the death of a child. Sudden loud scares.</p><p class="warn" id="cnt"></p><details><summary>Credits</summary>Voices made with Kyutai Pocket TTS from LibriSpeech readers (CC BY 4.0).</details></section>
 <main id="page" class="page" hidden></main>
 <section id="hud" hidden><div id="fear"></div><div id="grain"></div><div id="where"><span class="big" id="w1"></span><span id="w2"></span></div><ul id="task"></ul>
-<div id="hb"><button class="btn" id="uv" hidden>Blacklight</button><button class="btn" id="mute" aria-label="Sound on"></button><button class="btn" id="leave">Leave</button></div>
+<div id="hb"><button class="btn" id="uv" hidden>Blacklight</button><button class="btn" id="send" hidden>Send him to look</button><button class="btn" id="mute" aria-label="Sound on"></button><button class="btn" id="leave">Leave</button></div>
 <div id="nerve" hidden>Nerve<div><i></i></div></div><div id="pts" style="inset:0;pointer-events:none"></div><div id="kit" hidden></div><div id="cap" role="status"></div><div id="pad" aria-label="Move"><i></i></div></section>
 <section id="end" class="page" hidden></section>
 <div id="peep"></div><div id="flash"></div><div id="black"><div></div></div><div id="hand" hidden></div><div id="crt"></div><div id="osd"></div><div id="purse" role="status"></div><div id="dlg" hidden role="dialog" aria-modal="true"></div>
