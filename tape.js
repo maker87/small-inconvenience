@@ -13,17 +13,17 @@ const Tape = (R => {
     void main(){
       vec3 g=vec3(0.);for(int i=0;i<3;i++){vec3 b=min(textureLod(t,clamp(v,.01,.99),3.5+float(i)*1.3).rgb,vec3(12.))*ex;g+=max(b-.42,0.)*(.30-float(i)*.05);}glow=g*vec3(1.05,1.,.92);
       vec2 q=v;float ln=floor(q.y*px.y),fr=floor(time*24.),mv=1.-still;
-      q.x+=(h(vec2(ln,fr))-.5)*(.0004+tear*.012)*mv;
+      q.x+=(h(vec2(ln,fr))-.5)*(.0003+tear*.009)*mv;
       q.x+=sin(q.y*9.+time*1.7)*.0003*mv;
-      float band=fract(time*.11)*1.4-.2,b=smoothstep(.05,0.,abs(q.y-band));q.x+=b*(.004+tear*.05)*mv*(h(vec2(ln*.31,fr))-.2);
-      float hs=smoothstep(.028,0.,q.y);q.x+=hs*(.006+tear*.06*h(vec2(fr,ln)))*mv;
+      float band=fract(time*.11)*1.4-.2,b=smoothstep(.05,0.,abs(q.y-band));q.x+=b*(.002+tear*.03)*mv*(h(vec2(ln*.31,fr))-.2);
+      float hs=smoothstep(.028,0.,q.y);q.x+=hs*(.003+tear*.03*h(vec2(fr,ln)))*mv;
       if(tear>.35){float k=h(vec2(floor(q.y*14.),floor(time*9.)));q.x+=step(.8,k)*(tear-.3)*.12*mv;}
       float o=1./px.x;vec3 c0=get(q);float y=Y(c0);
       y+=(y-.5*(Y(get(q+vec2(o*1.5,0.)))+Y(get(q-vec2(o*1.5,0.)))))*.45;
       vec2 iq=vec2(0.);float w=0.;for(int i=0;i<6;i++){float f=float(i)*1.5-1.5,g=1.-float(i)*.11;iq+=IQ(get(q-vec2(o*f+o*1.5*tear*4.,0.)))*g;w+=g;}iq/=w;
       iq*=.98;y=mix(y,smoothstep(-.04,1.03,y),.55);
-      float n=h(vec2(ln,floor(q.x*px.x*.5))+fr*1.37);y+=(n-.5)*(.03+tear*.24+b*.05*mv+hs*tear*.4);
-      float dr=step(.9985-tear*.01,h(vec2(ln*3.1,fr)))*step(.5,h(vec2(floor(q.x*9.),ln+fr)));y+=dr*.4*mv;
+      float n=h(vec2(ln,floor(q.x*px.x*.5))+fr*1.37);y+=(n-.5)*(.022+tear*.12+b*.02*mv+hs*tear*.12);
+      float dr=step(.9994-tear*.003,h(vec2(ln*3.1,floor(time*12.))))*step(.6,h(vec2(floor(q.x*9.),ln+fr)));y+=dr*.13*mv*(1.-y);
       vec3 c=vec3(y+.956*iq.x+.621*iq.y,y-.272*iq.x-.647*iq.y,y-1.106*iq.x+1.703*iq.y);
       c=mix(c,c*vec3(1.04,.995,.95)+vec3(.006,.008,.012)*(1.-y),.85);
       c*=.97+.03*step(.5,fract((ln+mod(fr,2.)*mv)*.5));

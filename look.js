@@ -262,5 +262,8 @@ const api = {
   /* the same drawings, small, standing in the room itself */
   mini(id, key, j, q = 1) { const g = new T.Group(); home = id; G = g; const skip = W0; W0 = 1; try { (key === 'y0' ? Y[id] : X[id][key])(j); } finally { W0 = skip; } G = null; g.scale.setScalar(q); return g; },
   out(id) { const g = new T.Group(); G = g; OUT[id](); G = null; return g; }, has: k => I.some(x => x[0].test(k)), thing(name) { const g = new T.Group(); G = g; const q = item(name); q?.(); G = null; return g; }, table: { X, Y, TIN, I }
-}; return api;
+};
+/* the two extra finds in each home: always something written down */
+for (const [id, q] of Object.entries(QUEST)) (q.more || []).forEach((m, i) => { const base = [['wood', '#5d4632'], ['plaster', '#4c5457'], ['wood', '#7a6248'], ['plaster', '#6f6a58']][(id.length + i * 2) % 4]; X[id].h[2 + i] = j => { const [t, bg, f] = m[j ? 7 : 8]; F(base[0], base[1]); n(t, -.02, .01, .8, .56, { z: .03, bg, f, rz: i ? .05 : -.06, line: f === 'hand' ? 1 : 0 }); if (i) { b('#8a8f90', .3, .27, .05, .05, .11, .012, .2); } else { b('#c9a24a', -.36, .24, .05, .02, .09, .012, -.4); } }; });
+return api;
 })();
