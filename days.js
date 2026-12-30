@@ -25,7 +25,7 @@ CASES.push(
   files:[
    {src:'Marrow Bay Examiner archive', j:'Last April: "Retired teacher, 77, found at home on Orchard Lane. Not suspicious, police say. His pupils are asked not to blame themselves."', c:'Last April: "Wasps close Orchard Lane for third day."'},
    {src:'City property records', j:'House clearance, one day. "Contents already boxed and labelled by the owner."', c:'Pest control, eleven visits. Rent reduced until the nest under the porch is gone.'}],
-  agent:[{q:'What is the small inconvenience?',j:'"He was a very tidy man. He left it very tidy."',c:'"There\'s a little wildlife."'}],
+  agent:[{q:'What is the small inconvenience?',j:'"The last owner gave away most of his things. You will find labels on the rest."',c:'"Something is living under the porch. Please leave it alone."'}],
   truth:{j:'Arthur Bell, 77, gave everything away, labelled what was left, and took his own life in April. Everybody had noticed one small thing. Nobody had put them together.',c:'There is a wasp nest under the porch as big as a stove. Arthur Bell lives with his daughter.'}, ghost:{offer:''}},
 { id:'cannery', job:1, name:'Cannery Loft', type:'block', wall:'#6f5648', trim:'#cfc3a6', doorc:'#33454a', room:'#c6bea6', size:'Net loft, 620 sq ft', built:1926, walk:'On the old pier', rent:610, avg:1950, blurb:'Industrial character. New floor in part. Water views.',
   photo:'"New floor in part." The part is the size of a rug.',
@@ -41,7 +41,7 @@ CASES.push(
   files:[
    {src:'Marrow Bay Examiner archive', j:'Last autumn: "Man, 41, charged after brother\'s body found off old pier. Police say he was killed in the loft they shared."', c:'Last autumn: "Raccoon evades capture for ninth week."'},
    {src:'City property records', j:'Sale of a fishing boat. Two signatures, in one handwriting.', c:'Animal control: "Entry points sealed: 14. Entry points found since: 3."'}],
-  agent:[{q:'What is the small inconvenience?',j:'"There was a family disagreement. It has been settled."',c:'"There\'s a sitting tenant. He\'s about this big."'}],
+  agent:[{q:'What is the small inconvenience?',j:'"There was an argument in the family that owned it. The argument is over now."',c:'"Something gets in at night. It knows how to open the doors."'}],
   truth:{j:'Neil Garrity, 41, was killed in the loft by his brother, who wanted to sell the boat. The brother has been charged.',c:'It is a raccoon. He knows how to open doors.'}, ghost:{offer:''}},
 { id:'rink', job:1, name:'Rink Road, Upper', type:'split', wall:'#5f7480', trim:'#dfe6e8', doorc:'#2f4a6a', room:'#c9d3d2', size:'Caretaker\'s suite, 760 sq ft', built:1967, walk:'Over the skating rink', rent:480, avg:1600, blurb:'Skating included. Cool in summer.',
   photo:'There is frost on the inside of the lens. The picture is dated July.',
@@ -57,7 +57,7 @@ CASES.push(
   files:[
    {src:'Marrow Bay Examiner archive', j:'Two summers ago: "Rink caretaker, 58, dead in heat wave. Coroner gives the cause as cold and declines to say more."', c:'Two summers ago: "Caretaker retires to Florida. \'I am never being cold again.\'"'},
    {src:'City property records', j:'Power was cut to the rink that week. The meter reads zero. The ice did not melt.', c:'Noise complaint, 1 of 58: compressor, all night, every night.'}],
-  agent:[{q:'What is the small inconvenience?',j:'"It keeps rather cool. It kept him rather cool."',c:'"The machine downstairs has a voice."'}],
+  agent:[{q:'What is the small inconvenience?',j:'"The bedroom gets very cold, even in summer. I can\'t tell you why."',c:'"There is a machine downstairs. It makes a loud noise all night."'}],
   truth:{j:'Gus Lindqvist, 58, froze to death in his bed, in July, with the power off. Something had been coming up the stairs from the ice.',c:'The compressor bangs all night, every night. Gus Lindqvist lives in Florida.'}, ghost:{offer:''}}
 );
 Object.assign(LEADS, {
