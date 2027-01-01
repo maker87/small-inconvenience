@@ -254,6 +254,7 @@ Object.assign(KIT, {
   crowbar:{ t:"Crowbar", m:'crowbar', n:1, cost:40, d:"Second-hand. It has been under a lot of floors." },
   cards:  { t:"Deck of cards", m:'cards', n:1, cost:20, d:"Fifty-two of them. You have counted." },
   chain:  { t:"Door chain", m:'chain', n:1, cost:35, d:"Four screws, and a man's weight." },
+  detector:{ t:"Ghost detector", m:'detector', n:0, cost:30, d:"Five lights and an arrow. Somebody has scratched \"SORRY\" on the back." },
   level:  { t:"Spirit level", m:'level', n:1, cost:30, d:"A small green bubble that cannot lie." } });
 KIT.camera.cost = 40; KIT.radio.cost = 30; KIT.radio.n = 0;
 const HOWTO = {
@@ -268,4 +269,5 @@ const HOWTO = {
   crowbar:"Use it on something that has been nailed shut, when you are ready to see what is behind it.",
   cards:"They need two people. Keep them until somebody sits down with you.",
   chain:"Stand at the front door, and use it. It holds even when the lock is opened with a key.",
+  detector:"It is always on. The arrow points at the ghost, and more lights mean that it is closer. It only finds the dead.",
   level:"Hold it against something that ought to be straight." };
