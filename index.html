@@ -159,13 +159,14 @@ body:has(.hw) #cap{visibility:hidden}.hw .lv,.hw .sg,.hw .dial,.hw .lr,.hw .sm{j
 .act.did::after{display:none}.dec [data-no]{opacity:.5}.rx{font-style:italic;color:#7a2a20}.opts.tri .him{grid-column:1/-1;background:#3a2f16;color:#ffd24a}#send{background:#4a3a14!important}.up #send{visibility:hidden}.lock b{color:#fff}
 #dlg.sub.night{background:#050605e8}
 @media(max-width:760px){body:has(#send:not([hidden])) #task{max-width:44%}}
+#off{margin:12px 0 0;font-size:18px;font-weight:700;color:#ffd24a;text-shadow:0 1px 4px #000}
 </style></head><body>
 <canvas id="gl" aria-label="3D view"></canvas>
 <section id="title"><h1>Small inconvenience</h1>
 <p>A first-person horror mystery about renting a home where somebody may have died.</p>
 
 <div class="lang" data-raw role="group" aria-label="Language / 言語"><button data-l="en" lang="en" aria-pressed="true">English</button><button data-l="ja" lang="ja" aria-pressed="false">日本語</button></div>
-<div class="row"><button class="btn" id="go">Find a home</button><button class="btn line" id="cont" hidden>Continue</button><button class="btn line" id="inst" hidden>Download</button><label class="tog"><input type="checkbox" id="soft"> Softer scares</label><label class="tog"><input type="checkbox" id="skip"> Skip the walks</label></div>
+<div class="row"><button class="btn" id="go">Find a home</button><button class="btn line" id="cont" hidden>Continue</button><button class="btn line" id="inst" hidden>Download</button><label class="tog"><input type="checkbox" id="soft"> Softer scares</label><label class="tog"><input type="checkbox" id="skip"> Skip the walks</label></div><p id="off" role="status" hidden></p>
 <p class="warn">Fiction. Murder, suicide (never shown), the death of a child. Sudden loud scares.</p><p class="warn" id="cnt"></p><details><summary>Credits</summary>Voices made with Kyutai Pocket TTS from LibriSpeech readers (CC BY 4.0).</details></section>
 <main id="page" class="page" hidden></main>
 <section id="hud" hidden><div id="fear"></div><div id="grain"></div><div id="where"><span class="big" id="w1"></span><span id="w2"></span></div><ul id="task"></ul>
