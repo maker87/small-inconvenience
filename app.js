@@ -20,6 +20,17 @@
     'Add to Home Screen': async () => { const o = offer; offer = null; o.prompt(); const r = await o.userChoice.catch(() => null); if (r?.outcome === 'accepted') keep(); }
   };
   btn.onclick = async () => { if (!navigator.onLine) return say('You are offline', ['You can play here now. Connect to the internet to download another copy.']); if (ios) return DO['iPhone or iPad'](); const l = droid ? ['Android app', ...(offer ? ['Add to Home Screen'] : [])] : ['Computer', 'Android app', 'iPhone or iPad'], i = await say('Download the game', ['It plays with no internet.'], [...l, 'Not now']); DO[l[i]]?.(); };
+  // anonymous counts for the website only: visits, games started, time on screen and how many are playing now. No cookie, no id
+  if (/^(main\.)?d2nwnnxks01px5\.amplifyapp\.com$/.test(location.hostname) && !navigator.webdriver && navigator.sendBeacon) {
+    const send = (event, seconds) => { try { navigator.sendBeacon('https://fcah42f7qomcmd5i6zn2r6nivm0gazsf.lambda-url.us-east-1.on.aws/', JSON.stringify({ site: 'small-inconvenience', event, seconds })); } catch { } };
+    let playing = false, touched = 0, minute = 0, since = document.hidden ? 0 : Date.now();
+    const ping = () => { const t = Date.now(), m = Math.floor(t / 60000); if (playing && !document.hidden && m !== minute && t - touched < 300000) { minute = m; send('playing'); } };
+    const pause = () => { const s = since ? Math.round((Date.now() - since) / 1000) : 0; since = 0; if (s > 0) send('time', s); }, back = () => { since ||= Date.now(); ping(); };
+    send('visit'); setInterval(ping, 5000);
+    for (const e of ['pointerdown', 'pointermove', 'keydown']) addEventListener(e, () => { touched = Date.now(); }, { capture: true, passive: true });
+    for (const b of document.querySelectorAll('#go,#cont')) b.addEventListener('click', () => { touched = Date.now(); if (!playing) { playing = true; send('start'); } ping(); });
+    document.addEventListener('visibilitychange', () => document.hidden ? pause() : back()); addEventListener('pagehide', pause); addEventListener('pageshow', e => { if (e.persisted) back(); });
+  }
   // quiet when you switch away, and awake while you play
   let lock = null; const awake = async () => { if (inApp && !lock && !document.hidden) try { lock = await navigator.wakeLock?.request('screen') || null; lock?.addEventListener('release', () => lock = null); } catch { } };
   document.addEventListener('visibilitychange', () => { const A = jiko.AC; if (A) (document.hidden ? A.suspend() : A.resume()).catch(() => { }); if (!document.hidden) reg?.update().catch(() => { }); awake(); }); addEventListener('pointerdown', () => { awake(); const A = jiko.AC; if (A && A.state !== 'running') A.resume().catch(() => { }); });
